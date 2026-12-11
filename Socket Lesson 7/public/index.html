@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Socket.IO Acknowledgement</title>
+  </head>
+
+  <body>
+    <h1>Socket.IO Login Acknowledgement</h1>
+
+    <button onclick="loginUser()">Login</button>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+      const socket = io();
+
+      socket.on("connect", () => {
+        console.log("Connected:", socket.id);
+      });
+
+      function loginUser() {
+        const userData = {
+          username: "Joseph",
+          password: "123456",
+        };
+
+        socket.timeout(5000).emit("user-login", userData, (error, response) => {
+          if (error) {
+            console.log("Acknowledgement timeout!");
+            return;
+          }
+
+          console.log("Server response:", response);
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Socket.IO Group Chat</title>
+</head>
+<body>
+
+  <h2>Group Chat Application</h2>
+
+  <input id="username" placeholder="Enter username" />
+
+  <select id="room">
+    <option value="developers">Developers</option>
+    <option value="testers">Testers</option>
+    <option value="designers">Designers</option>
+    <option value="managers">Managers</option>
+  </select>
+
+  <button onclick="joinRoom()">Join Room</button>
+  <button onclick="leaveRoom()">Leave Room</button>
+
+  <hr />
+
+  <h3>Messages</h3>
+
+  <div id="messages"></div>
+
+  <input id="message" placeholder="Enter message" />
+
+  <button onclick="sendMessage()">Send</button>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+
+</body>
+</html>

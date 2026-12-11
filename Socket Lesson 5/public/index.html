@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h2>Socket.IO Acknowledgement</h2>
+
+    <button onclick="sendMessage()">Send Message</button>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+      const socket = io();
+
+      function sendMessage() {
+
+        socket.emit(
+          "client-message",
+          {
+            message: "Hello Server!"
+          },
+          (response) => {
+
+            console.log("Server response:", response);
+
+          }
+        );
+
+      }
+    </script>
+  </body>
+</html>

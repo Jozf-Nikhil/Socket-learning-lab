@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kitchen Display</title>
+</head>
+<body>
+  <h2>Kitchen Display System</h2>
+
+  <input id="message" placeholder="Enter kitchen message">
+  <button onclick="sendMessage()">Send</button>
+
+  <ul id="messages"></ul>
+
+  <script src="/socket.io/socket.io.js"></script>
+
+  <script>
+    const socket = io("/kitchen");
+
+    socket.on("connect", () => {
+      console.log("Connected to kitchen:", socket.id);
+    });
+
+    function sendMessage() {
+      const message = document.getElementById("message").value;
+
+      socket.emit("kitchen-message", { message });
+    }
+
+    socket.on("kitchen-response", (data) => {
+      const li = document.createElement("li");
+      li.textContent = data.from + ": " + data.message;
+
+      document.getElementById("messages").appendChild(li);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Socket.IO Broadcasting</title>
+  </head>
+
+  <body>
+    <h2>Socket.IO Communication</h2>
+
+    <h3>My Socket ID:</h3>
+    <p id="socketId"></p>
+
+    <input
+      type="text"
+      id="message"
+      placeholder="Enter your message"
+    />
+
+    <button onclick="sendMessage()">Send Message</button>
+
+    <h3>Received Messages:</h3>
+    <ul id="messages"></ul>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+      const socket = io();
+
+      socket.on("connect", () => {
+        document.getElementById("socketId").innerText = socket.id;
+        console.log("Connected:", socket.id);
+      });
+
+      function sendMessage() {
+        const message = document.getElementById("message").value;
+
+        socket.emit("client-message", {
+          sender: socket.id,
+          message: message,
+        });
+      }
+
+      socket.on("server-message", (data) => {
+        const li = document.createElement("li");
+
+        li.innerText = `${data.sender}: ${data.message}`;
+
+        document.getElementById("messages").appendChild(li);
+      });
+    </script>
+  </body>
+</html>

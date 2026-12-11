@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+  <body>
+    <h2>Socket.IO Client</h2>
+
+    <button onclick="sendMessage()">Send Message</button>
+    <button onclick="disconnectSocket()">Disconnect</button>
+    <button onclick="socket.connect()">Reconnect</button>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <!-- http://localhost:3000/socket.io/socket.io.js -->
+
+    <script>
+      const socket = io();
+
+      // Connection event
+      socket.on("connect", () => {
+        console.log("Connected:", socket.id);
+      });
+
+      // Receive server message
+      socket.on("server-message", (data) => {
+        console.log("Message from server:", data);
+      });
+
+      // Disconnect event
+      socket.on("disconnect", (reason) => {
+        console.log("Disconnected:", reason);
+      });
+
+      // Send message
+      function sendMessage() {
+        socket.emit("client-message", {
+          message: "Hello Server!",
+          user: "Client A",
+        });
+      }
+
+      // Disconnect socket
+      function disconnectSocket() {
+        socket.disconnect();
+      }
+
+      // Connect socket
+      function connectSocket() {
+        socket.connect();
+      }
+    </script>
+  </body>
+</html>

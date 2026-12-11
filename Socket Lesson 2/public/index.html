@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <body>
+    <h2>Socket.IO Client</h2>
+
+    <button onclick="sendMessage()">Send Message</button>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <!-- http://localhost:3000/socket.io/socket.io.js -->
+
+    <script>
+      const socket = io();
+
+      // function sendMessage() {
+      // socket.emit("client-message", {
+      //   message: "Hello Server!",
+      //   user: "Client A"
+      // });
+      // }
+
+      socket.on("server-message", (data) => {
+        console.log("Message from server:", data.message);
+      });
+
+      function sendMessage() {
+        console.log("Button clicked");
+      }
+    </script>
+  </body>
+</html>
