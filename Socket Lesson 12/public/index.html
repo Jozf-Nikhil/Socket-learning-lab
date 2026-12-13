@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Socket Authentication</title>
+</head>
+<body>
+  <h2>Socket.IO JWT Authentication</h2>
+
+  <button onclick="connectSocket()">
+    Connect
+  </button>
+
+  <button onclick="joinKitchen()">
+    Join Kitchen
+  </button>
+
+  <p id="status">Not connected</p>
+
+  <ul id="messages"></ul>
+
+  <script src="/socket.io/socket.io.js"></script>
+
+  <script>
+    let socket;
+
+    async function connectSocket() {
+      try {
+        // Get a sample token from our development endpoint.
+        const response = await fetch("/dev-token?role=KITCHEN");
+        const data = await response.json();
+
+        const token = data.token;
+
+        // Connect with JWT
+        socket = io({
+          auth: {
+            token: token
+          }
+        });
+
+        socket.on("connect", () => {
+          document.getElementById("status").textContent =
+            "Connected: " + socket.id;
+        });
+
+        socket.on("connect_error", (error) => {
+          document.getElementById("status").textContent =
+            "Connection failed: " + error.message;
+        });
+
+        socket.on("order-status-updated", (data) => {
+          const li = document.createElement("li");
+
+          li.textContent =
+            `Order ${data.orderId}: ${data.status}`;
+
+          document.getElementById("messages").appendChild(li);
+        });
+
+      } catch (error) {
+        console.error("Token error:", error);
+      }
+    }
+
+    function joinKitchen() {
+      if (!socket || !socket.connected) {
+        alert("Connect first");
+        return;
+      }
+
+      socket.emit("join-kitchen", (response) => {
+        alert(response.message);
+      });
+    }
+  </script>
+</body>
+</html>
