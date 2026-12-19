@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Socket.IO Multi Role Authentication</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Restaurant Communication System</h1>
+
+    <!-- LOGIN SECTION -->
+    <section id="loginSection" class="card">
+
+      <h2>Login</h2>
+
+      <input
+        type="text"
+        id="username"
+        placeholder="Username"
+      />
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Password"
+      />
+
+      <button id="loginBtn">Login</button>
+
+      <p id="loginMessage"></p>
+
+      <div class="demo">
+        <h3>Demo Credentials</h3>
+        <p>Admin: admin1 / admin123</p>
+        <p>KDS: kds1 / kds123</p>
+        <p>Staff: staff1 / staff123</p>
+        <p>User: user1 / user123</p>
+        <p>Location 2 Admin: admin2 / admin123</p>
+        <p>Location 2 KDS: kds2 / kds123</p>
+      </div>
+
+    </section>
+
+
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboardSection" class="card hidden">
+
+      <h2>Dashboard</h2>
+
+      <div id="userInfo"></div>
+
+      <p id="connectionStatus">Connecting...</p>
+
+      <button id="logoutBtn">Logout</button>
+
+      <hr />
+
+      <!-- ORDER CREATION -->
+      <div id="createOrderSection" class="hidden">
+
+        <h3>Create Order</h3>
+
+        <input
+          type="text"
+          id="orderId"
+          placeholder="Enter Order ID"
+        />
+
+        <input
+          type="text"
+          id="orderItems"
+          placeholder="Enter items (e.g. Pizza, Burger)"
+        />
+
+        <button id="createOrderBtn">
+          Create Order
+        </button>
+
+      </div>
+
+
+      <!-- KDS STATUS UPDATE -->
+      <div id="updateStatusSection" class="hidden">
+
+        <h3>Update Order Status</h3>
+
+        <input
+          type="text"
+          id="statusOrderId"
+          placeholder="Enter Order ID"
+        />
+
+        <select id="orderStatus">
+          <option value="IN_KITCHEN">In Kitchen</option>
+          <option value="READY">Ready</option>
+          <option value="COMPLETED">Completed</option>
+        </select>
+
+        <button id="updateStatusBtn">
+          Update Status
+        </button>
+
+      </div>
+
+
+      <!-- LOCATION CHAT -->
+      <div>
+
+        <h3>Location Communication</h3>
+
+        <input
+          type="text"
+          id="chatMessage"
+          placeholder="Enter your message"
+        />
+
+        <button id="sendMessageBtn">
+          Send Message
+        </button>
+
+      </div>
+
+
+      <!-- EVENTS -->
+      <div class="events">
+
+        <h3>Real-Time Events</h3>
+
+        <div id="eventList"></div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+
+</body>
+</html>
