@@ -1,0 +1,155 @@
+
+.container {
+  width: 500px;
+  margin: 50px auto;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.header h1 {
+  margin-bottom: 8px;
+  color: #222;
+}
+
+.header p {
+  color: #777;
+  font-size: 14px;
+}
+
+/* Connection Status */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  color: #dc2626;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  background: #dc2626;
+  border-radius: 50%;
+}
+
+/* Chat Box */
+.chat-box {
+  height: 350px;
+  padding: 15px;
+  overflow-y: auto;
+  background: #f5f5f5;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Messages */
+.message {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+
+.message strong {
+  font-size: 13px;
+}
+
+.message p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.message small {
+  font-size: 11px;
+  color: #777;
+}
+
+.received {
+  align-self: flex-start;
+  background: #ffffff;
+}
+
+.sent {
+  align-self: flex-end;
+  background: #dbeafe;
+}
+
+/* Input Area */
+.input-area {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.input-area input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.input-area input:focus {
+  border-color: #2563eb;
+}
+
+.input-area button {
+  padding: 12px 22px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.input-area button:hover {
+  background: #1d4ed8;
+}
+
+.input-area button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Connection Status */
+.status-dot.online {
+  background: #16a34a;
+}
+
+.status-dot.offline {
+  background: #dc2626;
+}
+
+/* Empty Chat */
+.empty-state {
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+  margin: auto;
+}
+
+.message {
+  overflow-wrap: anywhere;
+}
+
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container {
+    width: 90%;
+    margin: 20px auto;
+    padding: 15px;
+  }
+}
